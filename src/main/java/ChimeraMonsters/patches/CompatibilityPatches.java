@@ -127,10 +127,13 @@ public class CompatibilityPatches {
             };
         }
 
-        @SpireInsertPatch(locator = Locator.class, localvars = {"y"})
-        public static void plz2(Object[] __args, @ByRef float[] y) {
+        @SpireInsertPatch(locator = Locator.class, localvars = {"y", "x"})
+        public static void plz2(Object[] __args, @ByRef float[] y, @ByRef float[] x) {
             if (ChimeraMonstersConfig.alwaysShowName()) {
                 y[0] += CreatureRenderPatches.NameStuff.nameOffset();
+                if (__args[0] instanceof AbstractMonster) {
+                    x[0] = ((AbstractMonster) __args[0]).healthHb.cX;
+                }
             }
         }
 

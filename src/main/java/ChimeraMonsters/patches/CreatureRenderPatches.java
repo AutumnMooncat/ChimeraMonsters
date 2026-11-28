@@ -426,11 +426,12 @@ public class CreatureRenderPatches {
             return (8f + 16f + 28f) * Settings.scale;
         }
 
-        @SpireInsertPatch(locator = Locator.class, localvars = {"y"})
-        public static void plz2(AbstractMonster __instance, SpriteBatch sb, @ByRef float[] y) {
+        @SpireInsertPatch(locator = Locator.class, localvars = {"y", "x"})
+        public static void plz2(AbstractMonster __instance, SpriteBatch sb, @ByRef float[] y, @ByRef float[] x) {
             if (ChimeraMonstersConfig.alwaysShowName()) {
                 // Undo 8px offset + Undo 16px healthHb offset + Add shift
                 y[0] += nameOffset();
+                x[0] = __instance.healthHb.cX;
             }
         }
 
