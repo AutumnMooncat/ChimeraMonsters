@@ -61,8 +61,6 @@ public class StabbingMod extends AbstractMonsterModifier implements SimpleThemed
         public StabbingModReward() {
             super(ImageMaster.REWARD_CARD_NORMAL, RewardItem.TEXT[2], Enum.STABBING_MOD_REWARD);
             cards.add(new Shiv());
-            cards.add(new Shiv());
-            cards.add(new Shiv());
         }
         @Override
         public boolean claimReward() {
