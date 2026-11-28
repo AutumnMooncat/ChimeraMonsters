@@ -207,5 +207,15 @@
     "DESCRIPTIONS": [
       "Whenever an ally dies, it will instead intend to gain #b"," #yStrength."
     ]
+  },
+  "${ModID}:LouseLoverPower": {
+    "NAME": "Louse Lover",
+    "DESCRIPTIONS": [
+      "Praise",
+      "~You~ ~can~ ~do~ ~it!~",
+      "~Get~ ~em'~ ~boy!~",
+      "~Who's~ ~a~ ~good~ ~Lousie?~",
+      "~Nooooooo,~ ~Lousie!~"
+    ]
   }
 }

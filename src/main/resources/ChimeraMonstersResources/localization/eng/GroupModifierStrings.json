@@ -12,5 +12,9 @@
   "${ModID}:TheOrbMaster": {
     "TEXT": ["The Orb Master", "An Orb Walker that has mastered the power of the orbs."],
     "EXTRA_TEXT": [""]
+  },
+  "${ModID}:MrFuzzyAndFriends": {
+    "TEXT": ["Mr. Fuzzy", "Centurion and Mystic have a new pet."],
+    "EXTRA_TEXT": [""]
   }
 }

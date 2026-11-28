@@ -176,5 +176,8 @@
   "${ModID}:WideMod": {
     "TEXT": ["Wide ", "", "Increases HP by #b33%. NL Reduces base damage by #b25%."],
     "EXTRA_TEXT": ["B a t t l e   S t a r t"]
+  },
+  "${ModID}:LouseLoverMod": {
+    "TEXT": ["", ", fuzzy enthusiast", "Intends to grant #yStrength to allied louse every 3 turns."]
   }
 }

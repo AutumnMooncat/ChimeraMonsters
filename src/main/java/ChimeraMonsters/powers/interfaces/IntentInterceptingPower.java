@@ -153,6 +153,7 @@ public interface IntentInterceptingPower {
         return false;
     }
 
+    // TODO - Several methods only see main intent when used in hooks
     /**
      * Gets the original move that the interceptor replaced if the creature is a monster.
      * @param creature The creature to try getting the replaced move for
@@ -185,6 +186,15 @@ public interface IntentInterceptingPower {
             return IntentManager.getInterceptor((AbstractMonster) creature);
         }
         return null;
+    }
+
+    /**
+     * Returns if this is the current interceptor if the creature is a monster
+     * @param creature The creature to check
+     * @return If the creature is a monster and this is its current interceptor
+     */
+    default boolean isActive(AbstractCreature creature) {
+        return currentInterceptor(creature) == this;
     }
 
     /**

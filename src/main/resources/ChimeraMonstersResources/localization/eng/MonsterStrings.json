@@ -13,5 +13,10 @@
     "NAME": "Orb Master",
     "MOVES": ["Anger","Envy","Sadness","Panic"],
     "DIALOG": [""]
+  },
+  "${ModID}:MrFuzzy": {
+    "NAME": "Mr. Fuzzy",
+    "MOVES": ["Spit Web"],
+    "DIALOG": [""]
   }
 }
