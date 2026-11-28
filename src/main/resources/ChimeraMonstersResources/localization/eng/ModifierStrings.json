@@ -178,6 +178,6 @@
     "EXTRA_TEXT": ["B a t t l e   S t a r t"]
   },
   "${ModID}:LouseLoverMod": {
-    "TEXT": ["", ", fuzzy enthusiast", "Intends to grant #yStrength to allied louse every 3 turns."]
+    "TEXT": ["", ", fuzzy enthusiast", "Has an intent to grant #yStrength to allied louse."]
   }
 }
