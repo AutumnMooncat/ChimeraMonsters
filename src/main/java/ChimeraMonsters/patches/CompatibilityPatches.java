@@ -1,6 +1,7 @@
 package ChimeraMonsters.patches;
 
 import ChimeraMonsters.ChimeraMonstersConfig;
+import ChimeraMonsters.ChimeraMonstersMod;
 import ChimeraMonsters.powers.interfaces.SplitPointPower;
 import ChimeraMonsters.util.IntentManager;
 import ChimeraMonsters.util.IntentPayload;
@@ -18,8 +19,13 @@ import javassist.expr.ExprEditor;
 import javassist.expr.FieldAccess;
 import javassist.expr.MethodCall;
 
+import java.io.IOException;
+import java.nio.file.*;
+import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class CompatibilityPatches {
     @SpirePatch2(cls = "mintySpire.patches.ui.RenderIncomingDamagePatches$TIDHook", method = "hook", requiredModId = "mintyspire")
@@ -144,4 +150,23 @@ public class CompatibilityPatches {
             }
         }
     }
+
+    // Lets texture dump work on linux, code kept commented out for reference
+    /*@SpirePatch2(cls = "com.evacipated.cardcrawl.mod.texturereplacer.TextureDumper", method = "access$getAtlas$cp", requiredModId = "texturereplacer")
+    public static class FixReplacerAtlasPathMatcher {
+        public static PathMatcher atlas = FileSystems.getDefault().getPathMatcher("regex:.*\\.atlas");
+        @SpirePostfixPatch
+        public static PathMatcher plz(PathMatcher __result) {
+            return atlas;
+        }
+    }
+
+    @SpirePatch2(cls = "com.evacipated.cardcrawl.mod.texturereplacer.TextureDumper", method = "access$getAll$cp", requiredModId = "texturereplacer")
+    public static class FixReplacerAllPathMatcher {
+        public static PathMatcher all = FileSystems.getDefault().getPathMatcher("regex:.*\\.(png|jpg|atlas)");
+        @SpirePostfixPatch
+        public static PathMatcher plz(PathMatcher __result) {
+            return all;
+        }
+    }*/
 }
