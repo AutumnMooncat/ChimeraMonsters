@@ -16,5 +16,9 @@
   "${ModID}:MrFuzzyAndFriends": {
     "TEXT": ["Mr. Fuzzy", "Centurion and Mystic have a new pet."],
     "EXTRA_TEXT": [""]
+  },
+  "${ModID}:GhostOfMonsterPast": {
+    "TEXT": ["Haunted", "A monster previously killed has returned with a vengeance."],
+    "EXTRA_TEXT": [""]
   }
 }

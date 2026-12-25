@@ -217,5 +217,11 @@
       "~Who's~ ~a~ ~good~ ~Lousie?~",
       "~Nooooooo,~ ~Lousie!~"
     ]
+  },
+  "${ModID}:GhostPower": {
+    "NAME": "Ghost",
+    "DESCRIPTIONS": [
+      "This creature is already dead. It can be attacked but it cannot be defeated."
+    ]
   }
 }

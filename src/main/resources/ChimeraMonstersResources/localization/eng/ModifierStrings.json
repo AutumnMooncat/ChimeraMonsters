@@ -179,5 +179,8 @@
   },
   "${ModID}:LouseLoverMod": {
     "TEXT": ["", ", fuzzy enthusiast", "Has an intent to grant #yStrength to allied louse."]
+  },
+  "${ModID}:GhostMod": {
+    "TEXT": ["Ghost of ", " Past", "Cannot be defeated, but does not need to be killed."]
   }
 }
