@@ -46,6 +46,7 @@ public class ChimeraMonstersController {
         public static final String SAVE_KEY = ChimeraMonstersMod.makeID(RunState.class.getSimpleName());
         public StateData<String> killedMonsters = new StateData<>();
         public StateData<String> seenGroupModifiers = new StateData<>();
+        public StateData<String> seenMonsterModifiers = new StateData<>();
 
         public void clearRunState() {
             for (Field field : RunState.class.getFields()) {
@@ -101,6 +102,9 @@ public class ChimeraMonstersController {
         }
 
         for (AbstractMonster monster : room.monsters.monsters) {
+            for (AbstractMonsterModifier mod : MonsterFields.receivedModifiers.get(monster)) {
+                state.seenMonsterModifiers.add(mod.identifier());
+            }
             if (monster.isDead || monster.isDying) {
                 state.killedMonsters.add(monster.id);
             }
@@ -191,11 +195,31 @@ public class ChimeraMonstersController {
     }
 
     public static boolean isValid(AbstractMonsterModifier mod, AbstractMonster mon, MonsterGroup ctx) {
-        return mod.canApplyTo(mon, ctx);
+        if (!mod.canApplyTo(mon, ctx)) {
+            return false;
+        }
+
+        int repeatState = ChimeraMonstersConfig.IntSetting.REPEAT_MODIFIER_STATE.getVal();
+        if (repeatState == 1) {
+            return !state.seenMonsterModifiers.containsThisAct(mod.identifier());
+        } else if (repeatState == 2) {
+            return !state.seenMonsterModifiers.contains(mod.identifier());
+        }
+        return true;
     }
 
     public static boolean isValid(AbstractMonsterGroupModifier mod, MonsterGroup ctx) {
-        return mod.canApplyTo(ctx) && !state.seenGroupModifiers.containsThisAct(mod.identifier());
+        if (!mod.canApplyTo(ctx)) {
+            return false;
+        }
+        
+        int repeatState = ChimeraMonstersConfig.IntSetting.REPEAT_GROUP_MOD_STATE.getVal();
+        if (repeatState == 1) {
+            return !state.seenGroupModifiers.containsThisAct(mod.identifier());
+        } else if (repeatState == 2) {
+            return !state.seenGroupModifiers.contains(mod.identifier());
+        }
+        return true;
     }
 
     public static Stream<AbstractMonsterModifier> getMonsterMods() {

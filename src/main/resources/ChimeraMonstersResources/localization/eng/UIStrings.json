@@ -16,6 +16,10 @@
       "Toggles additional rendering of modifiers as tips on the monsters. NL #yDefault: #b%s",
       "Always Show Monster Names",
       "Toggles name rendering always being visible above the health bar. NL #yDefault: #b%s",
+      "Repeat Modifiers",
+      "Sets if the same modifier can appear more than once. NL #yDefault: %s",
+      "Repeat Group Modifiers",
+      "Sets if the same group modifier can appear more than once. NL #yDefault: %s",
 
       "Monster Settings",
       "Modifier Chance:",
@@ -170,6 +174,13 @@
   "${ModID}:SpeechText": {
     "TEXT": [
       "Hello! Hello! Hello!"
+    ]
+  },
+  "${ModID}:RepeatSettings": {
+    "TEXT": [
+      "Allowed",
+      "Once Per Act",
+      "Once Per Run"
     ]
   }
 }

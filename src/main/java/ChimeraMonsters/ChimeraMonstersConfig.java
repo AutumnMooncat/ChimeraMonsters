@@ -83,7 +83,9 @@ public class ChimeraMonstersConfig {
         ENHANCED_WEIGHT("modifiedFightWeight", 3),
         THEMED_WEIGHT("thematicFightWeight", 1),
         CURATED_WEIGHT("curatedFightWeight", 1),
-        VANILLA_WEIGHT("unmodifiedFightWeight", 0);
+        VANILLA_WEIGHT("unmodifiedFightWeight", 0),
+        REPEAT_MODIFIER_STATE("repeatModifierState", 0),
+        REPEAT_GROUP_MOD_STATE("repeatGroupModState", 1);
 
         private final String key;
         private final int defaultVal;

@@ -1,10 +1,7 @@
 package ChimeraMonsters;
 
 import ChimeraMonsters.modifiers.Modifier;
-import ChimeraMonsters.ui.BiggerModButton;
-import ChimeraMonsters.ui.CenteredModLabel;
-import ChimeraMonsters.ui.ModHoverTipLabel;
-import ChimeraMonsters.ui.ModLabeledToggleTooltipButton;
+import ChimeraMonsters.ui.*;
 import ChimeraMonsters.util.TextureLoader;
 import basemod.*;
 import com.badlogic.gdx.graphics.Texture;
@@ -44,6 +41,7 @@ public class ChimeraMonstersSettingsPanel {
 
     private static final ArrayList<String> textToBalance = new ArrayList<>();
     private static final ArrayList<ModMinMaxSlider> slidersToBalance = new ArrayList<>();
+    private static final ArrayList<ModDropdown> dropdownsToBalance =  new ArrayList<>();
 
     private static void setupSettingsPanel() {
         ChimeraMonstersMod.logger.info("Loading badge image and mod options");
@@ -64,6 +62,7 @@ public class ChimeraMonstersSettingsPanel {
         crossoverUIStrings = CardCrawlGame.languagePack.getUIString(ChimeraMonstersMod.makeID("CrossoverConfig"));
         EXTRA_TEXT = uiStrings.EXTRA_TEXT;
         TEXT = uiStrings.TEXT;
+        String[] repeatState = CardCrawlGame.languagePack.getUIString(ChimeraMonstersMod.makeID("RepeatSettings")).TEXT;
 
         // Load the Mod Badge
         Texture badgeTexture = TextureLoader.getTexture(BADGE_IMAGE);
@@ -86,6 +85,11 @@ public class ChimeraMonstersSettingsPanel {
         makeToggler(getNextText(), getNextText(), ChimeraMonstersConfig.BoolSetting.ENABLE_TOOLTIPS);
         // Show Monster Names
         makeToggler(getNextText(), getNextText(), ChimeraMonstersConfig.BoolSetting.ALWAYS_SHOW_NAME);
+        // Repeat Modifiers
+        makeDropdown(getNextText(), getNextText(), ChimeraMonstersConfig.IntSetting.REPEAT_MODIFIER_STATE, repeatState);
+        // Repeat Group Modifiers
+        makeDropdown(getNextText(), getNextText(), ChimeraMonstersConfig.IntSetting.REPEAT_GROUP_MOD_STATE, repeatState);
+        balanceObjects();
 
         // Monster Settings
         makePageBreak();
@@ -102,7 +106,7 @@ public class ChimeraMonstersSettingsPanel {
         makeSlider(getNextText(), getNextText(), ChimeraMonstersConfig.IntSetting.RARE_WEIGHT, 0, 10);
         // Rarity bias
         makeSlider(getNextText(), getNextText(), ChimeraMonstersConfig.IntSetting.RARITY_BIAS, 0, 10);
-        balanceSliders();
+        balanceObjects();
 
         // Fight Settings
         makePageBreak();
@@ -125,7 +129,7 @@ public class ChimeraMonstersSettingsPanel {
         makeSlider(getNextText(), getNextText(), ChimeraMonstersConfig.IntSetting.CURATED_WEIGHT, 0, 10);
         // Vanilla weight
         makeSlider(getNextText(), getNextText(), ChimeraMonstersConfig.IntSetting.VANILLA_WEIGHT, 0, 10);
-        balanceSliders();
+        balanceObjects();
 
 
 
@@ -161,6 +165,7 @@ public class ChimeraMonstersSettingsPanel {
         // New section for disabling entire crossover content
         textToBalance.clear();
         slidersToBalance.clear();
+        dropdownsToBalance.clear();
         makePageBreak();
         makeHeader(getNextText());
         ChimeraMonstersMod.onSetupSettingsPanel(crossoverUIStrings.TEXT[0]);
@@ -190,6 +195,40 @@ public class ChimeraMonstersSettingsPanel {
         }
         registerUIElement(new ModLabeledToggleButton(text, tip, LAYOUT_X - 40f, LAYOUT_Y - 10f, Settings.CREAM_COLOR, FontHelper.charDescFont,
                 setting.getVal(), settingsPanel, (label) -> {}, (button) -> setting.setVal(button.enabled)));
+    }
+
+    public static void makeDropdown(String text, ChimeraMonstersConfig.IntSetting setting, String[] options) {
+        makeDropdown(text, null, setting, options, null);
+    }
+
+    public static void makeDropdown(String text, String tip, ChimeraMonstersConfig.IntSetting setting, String[] options) {
+        makeDropdown(text, tip, setting, options, null);
+    }
+
+    public static void makeDropdown(String text, String tip, ChimeraMonstersConfig.IntSetting setting, String[] options, Float dropdownXOffset) {
+        int set = setting.getVal();
+        if (set >= options.length) {
+            set = setting.getDefault();
+            setting.setVal(set);
+        }
+
+        if (tip != null) {
+            tip = String.format(tip, options[setting.getDefault()]);
+            registerUIElement(new ModHoverTipLabel(text, tip, LAYOUT_X, LAYOUT_Y, Settings.CREAM_COLOR,
+                    FontHelper.charDescFont, settingsPanel, modLabel -> {}), false);
+        } else {
+            registerUIElement(new ModLabel(text, LAYOUT_X, LAYOUT_Y, Settings.CREAM_COLOR,
+                    FontHelper.charDescFont, settingsPanel, modLabel -> {}), false);
+        }
+
+        ModDropdown dropdown = new ModDropdown(LAYOUT_X, LAYOUT_Y + 26f, options, set, settingsPanel, setting::setVal);
+        if (dropdownXOffset != null) {
+            dropdown.setX(LAYOUT_X + dropdownXOffset);
+        } else {
+            textToBalance.add(text);
+            dropdownsToBalance.add(dropdown);
+        }
+        registerUIElement(dropdown);
     }
 
     public static void makeSlider(String text, ChimeraMonstersConfig.IntSetting setting, Float sliderXOffset, int min, int max) {
@@ -230,13 +269,17 @@ public class ChimeraMonstersSettingsPanel {
         makeSlider(text, tip, setting, null, min, max);
     }
 
-    public static void balanceSliders() {
-        float sliderX = getSliderPosition(textToBalance);
+    public static void balanceObjects() {
+        float sliderX = getOffsetPosition(textToBalance);
         for (ModMinMaxSlider slider : slidersToBalance) {
             slider.setX(slider.getX() + sliderX);
         }
+        for (ModDropdown dropdown : dropdownsToBalance) {
+            dropdown.setX(dropdown.getX() + sliderX);
+        }
         textToBalance.clear();
         slidersToBalance.clear();
+        dropdownsToBalance.clear();
     }
 
     public static void makeModToggler(String modID, String labelText) {
@@ -306,7 +349,7 @@ public class ChimeraMonstersSettingsPanel {
     }
 
     //Get the longest text so all sliders are centered
-    private static float getSliderPosition(List<String> stringsToCompare) {
+    private static float getOffsetPosition(List<String> stringsToCompare) {
         float longest = 0;
         for (String s : stringsToCompare) {
             longest = Math.max(longest, FontHelper.getWidth(FontHelper.charDescFont, s, 1f /Settings.scale));
