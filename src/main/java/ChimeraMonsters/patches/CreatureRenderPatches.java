@@ -103,6 +103,11 @@ public class CreatureRenderPatches {
 
     // TODO - Proper handling with interface
     private static boolean shouldCapture(AbstractCreature __instance) {
+        if (__instance instanceof AbstractMonster) {
+            if (__instance.isDead || ((AbstractMonster) __instance).escaped) {
+                return false;
+            }
+        }
         if (__instance.powers.stream().anyMatch(p -> p instanceof RenderModifierPower)) {
             return true;
         }
@@ -335,6 +340,9 @@ public class CreatureRenderPatches {
 
         @SpirePostfixPatch
         public static void renderCards(AbstractMonster __instance, SpriteBatch sb) {
+            // Safety if buffer was left on
+            endCapture(__instance, sb);
+
             Color orig = sb.getColor();
             sb.setColor(Color.WHITE);
             HoveringCardManager manager = MonsterFields.cardManager.get(__instance);
