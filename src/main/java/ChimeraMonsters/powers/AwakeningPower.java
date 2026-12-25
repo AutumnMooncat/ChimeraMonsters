@@ -37,6 +37,7 @@ public class AwakeningPower extends AbstractInternalLogicPower implements Monste
     public void onPreventDeath(AbstractMonster monsterOwner) {
         if (!activated) {
             // TODO Check what happens if death while another interceptor is active, or multiple intents
+            monsterOwner.halfDead = true;
             monsterOwner.powers.removeIf(pow -> pow.type == PowerType.DEBUFF || Objects.equals(pow.ID, UnawakenedPower.POWER_ID) || Objects.equals(pow.ID, GainStrengthPower.POWER_ID));
             IntentManager.removeAndResetInterceptor(monsterOwner);
             IntentManager.applyInterceptor(monsterOwner, this, getMove(monsterOwner));

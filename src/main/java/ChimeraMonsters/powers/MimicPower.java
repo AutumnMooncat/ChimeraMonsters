@@ -50,6 +50,7 @@ public class MimicPower extends AbstractInternalLogicPower implements RenderModi
 
     @Override
     public void onPreventDeath(AbstractMonster monsterOwner) {
+        owner.halfDead = true;
         addToTop(new DoAction(() -> {
             owner.halfDead = false;
             monsterOwner.currentHealth = origHP;

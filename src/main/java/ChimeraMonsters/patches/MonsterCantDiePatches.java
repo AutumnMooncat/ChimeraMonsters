@@ -37,7 +37,6 @@ public class MonsterCantDiePatches {
             if (pow != null) {
                 if (!__instance.halfDead) {
                     pow.onPreventDeath(__instance);
-                    __instance.halfDead = true;
                 }
                 return SpireReturn.Return();
             }
