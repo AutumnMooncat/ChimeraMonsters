@@ -67,7 +67,7 @@
   },
   "${ModID}:SpikyMod": {
     "TEXT": ["Spiky ", "", "Reduces HP by #b25%. NL Starts with, and has an intent to gain, #yThorns."],
-    "EXTRA_TEXT": ["Oops, all Spiky"]
+    "EXTRA_TEXT": ["Lookin' Sharp"]
   },
   "${ModID}:AwakeningMod": {
     "TEXT": ["Awakening ", "", "Reduces HP by #b50%. NL Can revive once in #yWrath."]
