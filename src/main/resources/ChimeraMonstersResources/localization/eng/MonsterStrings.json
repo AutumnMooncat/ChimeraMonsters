@@ -1,7 +1,7 @@
 {
   "${ModID}:ExampleMonster": {
-    "MOVES": [""],
     "NAME": "",
+    "MOVES": [""],
     "DIALOG": [""]
   },
   "${ModID}:You": {
@@ -11,7 +11,7 @@
   },
   "${ModID}:OrbMaster": {
     "NAME": "Orb Master",
-    "MOVES": ["Anger","Envy","Sadness","Panic"],
+    "MOVES": [""],
     "DIALOG": [""]
   },
   "${ModID}:MrFuzzy": {
